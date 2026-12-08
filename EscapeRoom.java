@@ -54,15 +54,24 @@ public class EscapeRoom
     boolean play = true;
     while (play)
     {
-
-      // get user command and validate
       System.out.print("Enter command:");
       String input = UserInput.getValidInput(validCommands);
 
-	    /* process user commands*/
-    
-      /* uncomment when user quits */
-      // play = false;
+      // distance to move this turn (stays 0 if the command is not a move)
+      int dx = 0;
+      int dy = 0;
+
+      if (input.equals("right") || input.equals("r"))
+        dx = m;
+      else if (input.equals("left") || input.equals("l"))
+        dx = -m;
+      else if (input.equals("up") || input.equals("u"))
+        dy = -m;
+      else if (input.equals("down") || input.equals("d"))
+        dy = m;
+
+      // temporary test line, removed in version 2
+      System.out.println("dx=" + dx + " dy=" + dy);
     }
 
     score += game.endGame();
@@ -71,5 +80,3 @@ public class EscapeRoom
     System.out.println("steps=" + game.getSteps());
   }
 }
-
-        
