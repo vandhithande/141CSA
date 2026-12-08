@@ -1,6 +1,6 @@
 /*
 * Problem 1: Escape Room
-* 
+*
 * V1.0
 * 10/10/2019
 * Copyright(c) 2019 PLTW to present. All rights reserved
@@ -21,35 +21,35 @@ public class EscapeRoom
       help: display all possible commands
       end: reach the far right wall, score increase, game ends, if game ends without reaching far right wall, penalty
       replay: shows number of player steps and resets the board, player or another player can play the same board
-        
+       
       if player land on a trap, spring a trap to increase score: the program must first check if there is a trap, if none exists, penalty
       Note that you must adjust the score with any method that returns a score
       Optional: create a custom image for player - use the file player.png on disk
     */
 
-  public static void main(String[] args) 
+  public static void main(String[] args)
   {      
     // welcome message
     System.out.println("Welcome to EscapeRoom!");
     System.out.println("Get to the other side of the room, avoiding walls and invisible traps,");
     System.out.println("pick up all the prizes.\n");
-    
+   
     GameGUI game = new GameGUI();
     game.createBoard();
 
     // size of move
-    int m = 60; 
+    int m = 60;
     // individual player moves
     int px = 0;
-    int py = 0; 
-    
+    int py = 0;
+   
     int score = 0;
 
     Scanner in = new Scanner(System.in);
     String[] validCommands = { "right", "left", "up", "down", "r", "l", "u", "d",
     "jump", "jr", "jumpleft", "jl", "jumpup", "ju", "jumpdown", "jd",
     "pickup", "p", "quit", "q", "replay", "help", "?"};
-  
+ 
     // set up game
     boolean play = true;
     while (play)
@@ -69,6 +69,8 @@ public class EscapeRoom
         dy = -m;
       else if (input.equals("down") || input.equals("d"))
         dy = m;
+      else if (input.equals("quit") || input.equals("q"))
+        play = false;
 
       // move the player (movePlayer returns a penalty if a wall or edge is hit)
       if (dx != 0 || dy != 0)
