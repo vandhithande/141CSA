@@ -57,7 +57,7 @@ public class EscapeRoom
       System.out.print("Enter command:");
       String input = UserInput.getValidInput(validCommands);
 
-      // distance to move this turn (stays 0 if the command is not a move)
+      // distance to move this turn: itll stay 0 if the command isn't a move
       int dx = 0;
       int dy = 0;
 
@@ -70,7 +70,7 @@ public class EscapeRoom
       else if (input.equals("down") || input.equals("d"))
         dy = m;
 
-      // temporary test line, removed in version 2
+      // temporary test line, will be removed soon
       System.out.println("dx=" + dx + " dy=" + dy);
     }
 
