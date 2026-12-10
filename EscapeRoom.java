@@ -5,85 +5,107 @@
 * 10/10/2019
 * Copyright(c) 2019 PLTW to present. All rights reserved
 */
+
+// DESCRIPTION:
+// Purpose of program: Play an escape room game where the player moves across a board
+// we are doing this by reading commands from the user and moving the player with if / else if statements
+// along with keeping a running score that goes up for each move and down for hitting a wall or the edge
+// Program will print the score after every move
+// Program is meant to demonstrate Strings with .equals(), compound Boolean expressions, and calling GameGUI methods
+
+
 import java.util.Scanner;
 
-/**
- * Create an escape room game where the player must navigate
- * to the other side of the screen in the fewest steps, while
- * avoiding obstacles and collecting prizes.
- */
-public class EscapeRoom
-{
-  /* TO-DO: Process game commands from user input:
-      right, left, up, down: move player size of move, m, if player try to go off grid or bump into wall, score decreases
-      jump over 1 space: player cannot jump over walls
-      pick up prize: score increases, if there is no prize, penalty
-      help: display all possible commands
-      end: reach the far right wall, score increase, game ends, if game ends without reaching far right wall, penalty
-      replay: shows number of player steps and resets the board, player or another player can play the same board
-       
-      if player land on a trap, spring a trap to increase score: the program must first check if there is a trap, if none exists, penalty
-      Note that you must adjust the score with any method that returns a score
-      Optional: create a custom image for player - use the file player.png on disk
-    */
+public class EscapeRoom {
 
-  public static void main(String[] args)
-  {      
-    // welcome message
-    System.out.println("Welcome to EscapeRoom!");
-    System.out.println("Get to the other side of the room, avoiding walls and invisible traps,");
-    System.out.println("pick up all the prizes.\n");
-   
-    GameGUI game = new GameGUI();
-    game.createBoard();
+    public static void main(String[] args) {
 
-    // size of move
-    int m = 60;
-    // individual player moves
-    int px = 0;
-    int py = 0;
-   
-    int score = 0;
+        // welcome message- Vandhith
+        System.out.println("Welcome to EscapeRoom!");
+        System.out.println("Get to the other side of the room, avoiding walls and invisible traps,");
+        System.out.println("pick up all the prizes.\n");
 
-    Scanner in = new Scanner(System.in);
-    String[] validCommands = { "right", "left", "up", "down", "r", "l", "u", "d",
-    "jump", "jr", "jumpleft", "jl", "jumpup", "ju", "jumpdown", "jd",
-    "pickup", "p", "quit", "q", "replay", "help", "?"};
- 
-    // set up game
-    boolean play = true;
-    while (play)
-    {
-      System.out.print("Enter command:");
-      String input = UserInput.getValidInput(validCommands);
+        // creating the game board
+        GameGUI game = new GameGUI();
+        game.createBoard();
 
-      // distance to move this turn (stays 0 if the command is not a move)
-      int dx = 0;
-      int dy = 0;
+        // size of one move
+        int m = 60;
+        // starting score
+        int score = 0;
 
-      if (input.equals("right") || input.equals("r"))
-        dx = m;
-      else if (input.equals("left") || input.equals("l"))
-        dx = -m;
-      else if (input.equals("up") || input.equals("u"))
-        dy = -m;
-      else if (input.equals("down") || input.equals("d"))
-        dy = m;
-      else if (input.equals("quit") || input.equals("q"))
-        play = false;
+        // list of valid commands
+        Scanner in = new Scanner(System.in);
+        String[] validCommands = { "right", "left", "up", "down", "r", "l", "u", "d",
+        "jump", "jr", "jumpleft", "jl", "jumpup", "ju", "jumpdown", "jd",
+        "pickup", "p", "quit", "q", "replay", "help", "?"};
 
-      // move the player (movePlayer returns a penalty if a wall or edge is hit)
-      if (dx != 0 || dy != 0)
-      {
-        score += game.movePlayer(dx, dy);
-        score++;
-        System.out.println("score=" + score);
-      }
+
+        // Command loop- Vandhith
+        boolean play = true;
+        while (play) {
+
+            // getting a valid command from the user
+            System.out.print("Enter command: ");
+            String input = UserInput.getValidInput(validCommands);
+
+            // distance to move this turn (stays 0 if the command is not a move)
+            int dx = 0;
+            int dy = 0;
+
+            // setting the distance based on the command
+            if (input.equals("right") || input.equals("r")) {
+                dx = m;
+            } else if (input.equals("left") || input.equals("l")) {
+                dx = -m;
+            } else if (input.equals("up") || input.equals("u")) {
+                dy = -m;
+            } else if (input.equals("down") || input.equals("d")) {
+                dy = m;
+
+
+            // Jump- Partner
+            // jumping over 1 space, so the distance is 2 moves
+            } else if (input.equals("jump") || input.equals("jr")) {
+                dx = 2 * m;
+            } else if (input.equals("jumpleft") || input.equals("jl")) {
+                dx = -2 * m;
+            } else if (input.equals("jumpup") || input.equals("ju")) {
+                dy = -2 * m;
+            } else if (input.equals("jumpdown") || input.equals("jd")) {
+                dy = 2 * m;
+
+
+            // Quit- Vandhith
+            // ending the loop when the user quits
+            } else if (input.equals("quit") || input.equals("q")) {
+                play = false;
+            }
+
+
+            // Movement and score- Vandhith
+            // checking that the command was a move
+            if (dx != 0 || dy != 0) {
+                // moving the player, movePlayer returns a penalty if a wall or edge is hit
+                score += game.movePlayer(dx, dy);
+                // adding 1 point for the move
+                score++;
+
+                // Wall and edge test- Partner
+                // printing the score after the move to show any penalty
+                System.out.print("Score: ");
+                System.out.println(score);
+            }
+        }
+
+
+        // ending the game and adding the end score
+        score += game.endGame();
+
+        // printing the final score and steps
+        System.out.print("\nFinal score: ");
+        System.out.println(score);
+        System.out.print("Steps: ");
+        System.out.println(game.getSteps());
     }
-
-    score += game.endGame();
-
-    System.out.println("score=" + score);
-    System.out.println("steps=" + game.getSteps());
-  }
 }
