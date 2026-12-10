@@ -1,3 +1,8 @@
+
+Vandhith Ande <ande1318@mydusd.org>
+10:54 AM (0 minutes ago)
+to me
+
 /*
 * Problem 1: Escape Room
 *
@@ -76,6 +81,12 @@ public class EscapeRoom {
                 dy = 2 * m;
 
 
+            // Pickup- Vandhith
+            // picking up a prize, pickupPrize returns points or a penalty
+            } else if (input.equals("pickup") || input.equals("p")) {
+                score += game.pickupPrize();
+
+
             // Quit- Vandhith
             // ending the loop when the user quits
             } else if (input.equals("quit") || input.equals("q")) {
@@ -109,3 +120,6 @@ public class EscapeRoom {
         System.out.println(game.getSteps());
     }
 }
+
+
+
