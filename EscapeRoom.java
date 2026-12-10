@@ -1,7 +1,5 @@
 
-Vandhith Ande <ande1318@mydusd.org>
-10:54 AM (0 minutes ago)
-to me
+
 
 /*
 * Problem 1: Escape Room
